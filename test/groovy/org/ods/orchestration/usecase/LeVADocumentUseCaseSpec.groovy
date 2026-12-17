@@ -1017,7 +1017,11 @@ class LeVADocumentUseCaseSpec extends SpecHelper {
                                     "softwareDesignSpec":"Implement the system using a loosely coupled micro services architecture for improved extensibility and maintainability."
                                    ]]]
 
-        if (!doInstall) {
+        if (!(odsRepoType in [
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_CODE,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_INFRA,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_LIB
+        ])) {
             expectedModules = null
         }
 
@@ -1073,9 +1077,17 @@ class LeVADocumentUseCaseSpec extends SpecHelper {
         where:
         scenario << ["Neither systemDesignSpec nor softwareDesignSpec",
                      "Only systemDesignSpec",
-                     "Both softwareDesignSpec & systemDesignSpec"]
+                     "Both softwareDesignSpec & systemDesignSpec",
+                     "ODS infrastructure module",
+                     "ODS library module"]
 
-        odsRepoType << ['ods-test', 'ods-saas-service', 'ods']
+        odsRepoType << [
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_TEST,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_SAAS_SERVICE,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_CODE,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_INFRA,
+            MROPipelineUtil.PipelineConfig.REPO_TYPE_ODS_LIB
+        ]
         componentTypeLong = LeVADocumentUseCase.INTERNAL_TO_EXT_COMPONENT_TYPES.get(odsRepoType)
         doInstall = MROPipelineUtil.PipelineConfig.INSTALLABLE_REPO_TYPES.contains(odsRepoType)
 
@@ -1101,6 +1113,36 @@ class LeVADocumentUseCaseSpec extends SpecHelper {
             "description": "The system should be set up as containerized infrastructure in the openshift cluster.",
             "status": "IN DESIGN",
             "systemDesignSpec": "Use containerized infrastructure to support quick and easy provisioning of a multitude of micro services that do one thing only and one thing right and fast.",
+            "components": ["Technology-demo-app-catalogue"],
+            "requirements": ["NET-125"],
+            "risks": ["NET-126"],
+            "tests": ["NET-127"]
+        }''',
+                     '''
+          {
+            "key": "NET-128",
+            "id": "128",
+            "version": "1.0",
+            "name": "Containerized Infrastructure",
+            "description": "The system should be set up as containerized infrastructure in the openshift cluster.",
+            "status": "IN DESIGN",
+            "systemDesignSpec": "Use containerized infrastructure to support quick and easy provisioning of a multitude of micro services that do one thing only and one thing right and fast.",
+            "softwareDesignSpec": "Implement the system using a loosely coupled micro services architecture for improved extensibility and maintainability.",
+            "components": ["Technology-demo-app-catalogue"],
+            "requirements": ["NET-125"],
+            "risks": ["NET-126"],
+            "tests": ["NET-127"]
+        }''',
+                     '''
+          {
+            "key": "NET-128",
+            "id": "128",
+            "version": "1.0",
+            "name": "Containerized Infrastructure",
+            "description": "The system should be set up as containerized infrastructure in the openshift cluster.",
+            "status": "IN DESIGN",
+            "systemDesignSpec": "Use containerized infrastructure to support quick and easy provisioning of a multitude of micro services that do one thing only and one thing right and fast.",
+            "softwareDesignSpec": "Implement the system using a loosely coupled micro services architecture for improved extensibility and maintainability.",
             "components": ["Technology-demo-app-catalogue"],
             "requirements": ["NET-125"],
             "risks": ["NET-126"],
