@@ -7,6 +7,9 @@
 
 ### Fixed
 * Fix Tailor deployment drifts for D, Q envs ([#1055](https://github.com/opendevstack/ods-jenkins-shared-library/pull/1055))
+
+## [4.14.2] - 2026-12-18
+### Fixed
 * Fix SSDS document adding library and infra components [#1307](https://github.com/opendevstack/ods-jenkins-shared-library/pull/1307)
 
 ## [4.14.1] - 2026-11-24
