@@ -996,7 +996,11 @@ class LeVADocumentUseCase extends DocGenUseCase {
 
         // Get the components that we consider modules in SSDS (the ones you have to code)
         def modules = componentsMetadata
-            .findAll {  it.odsRepoType.toLowerCase() == PipelineConfig.REPO_TYPE_ODS_CODE.toLowerCase() }
+            .findAll { it.odsRepoType.toLowerCase() in [
+                PipelineConfig.REPO_TYPE_ODS_CODE.toLowerCase(),
+                PipelineConfig.REPO_TYPE_ODS_INFRA.toLowerCase(),
+                PipelineConfig.REPO_TYPE_ODS_LIB.toLowerCase()
+            ] }
             .collect {  component ->
                 // We will set-up a double loop in the template. For moustache limitations we need to have lists
                 component.requirements = component.requirements.findAll { it != null }.collect { r ->
