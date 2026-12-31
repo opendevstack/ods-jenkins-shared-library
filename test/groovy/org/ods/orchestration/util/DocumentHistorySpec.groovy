@@ -900,7 +900,7 @@ class DocumentHistorySpec extends SpecHelper {
 
         then:
         compareItems.each {
-            history.data.first()[it] == result.first()[it]
+            assert history.data.first()[it] == result.first()[it]
         }
         history.data.first() == result.first()
     }
