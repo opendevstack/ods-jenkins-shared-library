@@ -7,6 +7,7 @@
 
 ### Fixed
 * Fix Tailor deployment drifts for D, Q envs ([#1055](https://github.com/opendevstack/ods-jenkins-shared-library/pull/1055))
+* Assert the pod data and document history comparisons in tests ([#1310](https://github.com/opendevstack/ods-jenkins-shared-library/pull/1310))
 
 ## [4.14.2] - 2026-12-18
 ### Fixed
