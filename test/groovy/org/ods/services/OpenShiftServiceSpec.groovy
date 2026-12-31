@@ -213,7 +213,7 @@ class OpenShiftServiceSpec extends SpecHelper {
         then:
         results.size() == expected.size()
         for (int i = 0; i < results.size(); i++) {
-            results[i].toMap() == expected[i]
+            assert results[i].properties.subMap(expected[i].keySet()) == expected[i]
         }
     }
 
@@ -246,7 +246,7 @@ class OpenShiftServiceSpec extends SpecHelper {
         then:
         results.size() == expected.size()
         for (int i = 0; i < results.size(); i++) {
-            results[i].toMap() == expected[i]
+            assert results[i].properties.subMap(expected[i].keySet()) == expected[i]
         }
     }
 
