@@ -370,7 +370,7 @@ class ScanWithAquaStage extends Stage {
             URI report = nexus.storeArtifact(
                 "${nexusRepository}",
                 "${context.projectId}/${this.options.resourceName}/" +
-                    "${context.buildTime.format('YYYY-MM-dd_HH-mm-ss')}_${context.buildNumber}/aqua",
+                    "${context.buildTime.format('yyyy-MM-dd_HH-mm-ss')}_${context.buildNumber}/aqua",
                 reportFile,
                 (steps.readFile(file: reportFile) as String).bytes, "text/html")
 
